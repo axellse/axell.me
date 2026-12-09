@@ -118,51 +118,6 @@
             };
         });
     </script>
-
-    <script_disabled type="module">
-        import { initAgent } from "/clippyjs/index.mjs";
-        import * as agents from "/clippyjs/agents/index.mjs";
-
-        (async () => {
-            if (window.innerHeight > window.innerWidth) {
-                return
-            }
-
-            const req = await fetch("https://status.cafe/users/axellse/status.json")
-            const r = await req.json()
-
-            if (!r.content.length) {
-                return
-            }
-
-            const agent = await initAgent(agents.Merlin);
-            agent.show();
-            let st
-            let mx, my
-            agent["_el"].addEventListener('mousedown', (me) => {
-                st = Date.now()
-                mx = me.clientX
-                my = me.clientY
-            })
-
-            agent["_el"].addEventListener('mouseup', (me) => {
-                if (Date.now() - st < 300 && Math.abs(me.clientX - mx) < 50 && Math.abs(me.clientY - my) < 50) {
-                    window.open("https://status.cafe/users/axellse", "_blank")
-                } else {
-                    agent.animate()
-                }
-            })
-
-
-
-            let unescapedContent = (new DOMParser().parseFromString(r.content, "text/html")).documentElement.textContent
-            agent.speak(r.face + '"' + unescapedContent + '", ' + r.timeAgo, {hold: true});
-            setInterval(() => {
-                agent.animate()
-            }, 6000)
-            
-        })()
-    </script_disabled>
 </body>
 </html>
 
